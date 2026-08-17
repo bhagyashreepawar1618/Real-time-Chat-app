@@ -15,6 +15,19 @@ const io = new Server(server, {
 io.on("connection", (socket) => {
   console.log("User connected"); //whenever connected in client side
   console.log("Id", socket.id);
+
+  //getting data from frontend
+  socket.on("message", (data) => {
+    console.log("message from frontend=", data);
+    //join room
+    socket.join(data.room);
+    //send to frontend
+    socket.emit("recieve");
+  });
+});
+
+io.on("disconnect", (socket) => {
+  console.log("User disconnected ", socket.id);
 });
 
 export default server;
